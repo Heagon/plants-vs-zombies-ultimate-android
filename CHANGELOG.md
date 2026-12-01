@@ -1,0 +1,27 @@
+# Changelog
+
+All notable releases of **Plants vs. Zombies: Ultimate Android APK (EN / VI / CN-Raw)** are documented here. Every build gets its own dedicated GitHub Release and tag (`v<GameVersion>-B.<major>.<minor>`); older release APKs are never overwritten.
+
+---
+
+## `v2.4.3-B.0.1` — Initial Three-Edition Release (`EN`, `VI`, `CN-Raw`)
+
+Based on official upstream **`2.4.3_Android.apk`** (`372,510,310` bytes, SHA-256 `c9828c060d4141da6df752f9eba38279522f51d81ede9bc4ffe861e405faee7e`) by **萌新迎风听雨 (YingFengTingYu)** (<https://space.bilibili.com/411256864>, <https://ultimate.yingfengtingyu.com/>).
+
+### Added & Localized
+- **Vietnamese Edition (`PvZ-Ultimate-2.4.3-VI-B.0.1.apk`, launcher label `PvZ Tinh Hoa`):**
+  - 100% Vietnamese translation of all `3,116 / 3,116` `LawnStrings` keys (`LAWNSTRINGS_VI.TXT`) covering every Plant & Zombie Almanac entry, Crazy Dave dialogue, Adventure/Chinese/Mini-Game/Puzzle/Survival/Ultimate Original/Co-op/VS/Online menus, Shop, Zen Garden, Hero console, Achievements, and Options.
+  - Full Vietnamese TrueType font overhaul (`PvZ2_VH_Bold.ttf` + `NotoSans-Medium.ttf`, 0 missing Vietnamese diacritics) across all 18 UI, HUD, Almanac, and Credits TTF fonts (`LoadingFonts_Fonts_600_*`, `LoaderBarFont_Fonts_600_*`, `DelayLoad_Credits_Fonts_600_*`).
+  - Localized 8 standalone NoAtlas UI textures (`PVZ_LOGO` *"Bản Tinh Hoa"*, `ZOMBIENOTE1..4`, `ZOMBIEFINALNOTE`, `ZOMBIENOTEHELP`, `CREDITS_ZOMBIENOTE`) inside `assets/main.rsb` with RSG per-row filter table zeroing for pixel-perfect RGBA8888 rendering.
+  - Injected Vietnamese across all 4 locale slots so the VI APK launches 100% in Vietnamese regardless of Android system language.
+- **English Edition (`PvZ-Ultimate-2.4.3-EN-B.0.1.apk`, launcher label `PvZ Ultimate`):**
+  - Polished all `3,116` official English strings, fixing the residual CJK leak in `MINI_NORTHWEST_SEA_LOONG_KING_DESCRIPTION` (`0` CJK leaks remaining).
+- **Chinese Raw Edition (`PvZ-Ultimate-2.4.3-CN-Raw-B.0.1.apk`, launcher label `植物大战僵尸 · 精华版`):**
+  - Preserves official `assets/main.rsb` byte-for-byte with Heagon's unified release signing certificate so players can switch `CN-Raw` ↔ `EN` ↔ `VI` in-place while keeping save data.
+
+### Real-Device Verification (`TECNO LG8n`, `arm64-v8a`)
+- Verified fresh install, in-place switching (`EN` → `VI` → `CN-Raw`) with save preservation, title screen, Main Menu, Options, Adventure Mode, Chinese Levels, More Games (Mini-Games / Puzzle / Survival), Ultimate Original, Help Note, and live gameplay.
+
+### Credits & Attribution
+- Original creators: **萌新迎风听雨 (YingFengTingYu)** (<https://space.bilibili.com/411256864>), official portal <https://ultimate.yingfengtingyu.com/>, and contributors in [`CREDITS.md`](CREDITS.md).
+- Trademark notice: *Plants vs. Zombies* is a trademark of **PopCap Games / Electronic Arts**. Free, non-commercial fan localization.
