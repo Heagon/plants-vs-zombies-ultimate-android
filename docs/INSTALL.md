@@ -8,9 +8,9 @@
 
 | Edition | Build | APK | Launcher label |
 | :--- | :--- | :--- | :--- |
-| **Vietnamese (VI)** | `B.0.1` | `PvZ-Ultimate-2.4.3-VI-B.0.1.apk` | `PvZ Tinh Hoa` |
-| **English (EN)** | `B.0.1` | `PvZ-Ultimate-2.4.3-EN-B.0.1.apk` | `PvZ Ultimate` |
-| **Original Simplified Chinese (CN-Raw)** | `B.0.1` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.1.apk` | `植物大战僵尸 · 精华版` |
+| **Vietnamese (VI)** | `B.0.2` | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `PvZ Tinh Hoa` |
+| **English (EN)** | `B.0.2` | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `PvZ Ultimate` |
+| **Original Simplified Chinese (CN-Raw)** | `B.0.2` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `植物大战僵尸 · 精华版` |
 
 Use the [README download table](../README.md#downloads) to download the APK for your language.
 
@@ -18,7 +18,7 @@ Use the [README download table](../README.md#downloads) to download the APK for 
 
 ## 2. Fresh Install
 
-1. Download your preferred APK (`VI`, `EN`, or `CN-Raw`) from the [GitHub Release](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.1).
+1. Download your preferred APK (`VI`, `EN`, or `CN-Raw`) from the [GitHub Release](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.2).
 2. Open the `.apk` file on your Android device (**Android 7.0+**, `arm64-v8a` or `x86_64`).
 3. If prompted, allow **Install unknown apps** for your file manager or browser.
 4. Launch **`PvZ Tinh Hoa`** / **`PvZ Ultimate`** / **`植物大战僵尸 · 精华版`**.

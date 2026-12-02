@@ -4,6 +4,18 @@ All notable releases of **Plants vs. Zombies: Ultimate Android APK (EN / VI / CN
 
 ---
 
+## `v2.4.3-B.0.2` — Calibrated Vietnamese Typography, Almanac Fit & UI Polish
+
+### Fixed & Improved (`VI`)
+- **Calibrated Vietnamese TTF Font Metrics (`build_vi_fonts.py`):** Tuned `hhea` / `OS/2` (`ascent`, `descent`, `lineGap`, `USE_TYPO_METRICS`) and `unitsPerEm` across all 5 Vietnamese TrueType font roles (`vi_briannetod_body`, `vi_dwarventodcraft`, `vi_houseofterror`, `vi_briannetod_title`, `vi_continuum_pico`) to eliminate oversized line spacing (`lineGap` 399 → 0–20) so Almanac descriptions, dialogs, and Options rows display cleanly with ~45% more visible text capacity.
+- **Almanac Touch-Scroll Verified (`AlmanacDescriptionScrollView`):** Verified on Tecno hardware that long Plant & Zombie Almanac descriptions (e.g., Dr. Zomboss, Endless/Tieba plants) scroll smoothly via vertical touch-drag directly inside the description box.
+- **Options & Button Label Fixes:**
+  - Fixed `Options → General → Language` displaying `Tiếng Anh` in the `VI` build → now displays **`Tiếng Việt`**.
+  - Fixed mid-word wrap in `Options → Save Data` (`Định dạng dữ liệu hồ s / ơ` → **`Định dạng hồ sơ`**, **`Định dạng màn`**).
+  - Shortened Almanac button (`MỤC LỤC SỔ TAY` → **`MỤC LỤC`**), `Tiếp Tục Chơi`, `Ở trên`, and `Tay Zombie` for clean button fit.
+
+---
+
 ## `v2.4.3-B.0.1` — Initial Three-Edition Release (`EN`, `VI`, `CN-Raw`)
 
 Based on official upstream **`2.4.3_Android.apk`** (`372,510,310` bytes, SHA-256 `c9828c060d4141da6df752f9eba38279522f51d81ede9bc4ffe861e405faee7e`) by **萌新迎风听雨 (YingFengTingYu)** (<https://space.bilibili.com/411256864>, <https://ultimate.yingfengtingyu.com/>).

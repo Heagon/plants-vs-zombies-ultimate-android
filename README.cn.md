@@ -21,23 +21,23 @@
 ---
 
 <a id="downloads"></a>
-## APK 下载 (`v2.4.3-B.0.1`)
+## APK 下载 (`v2.4.3-B.0.2`)
 
 三个版本使用相同包名（`com.ultimate.pvz`）与统一发布签名，支持直接覆盖安装切换语言并保留存档。
 
 | 版本 | 应用名称 | 文件名 | 大小 | 下载 |
 | :--- | :--- | :--- | :---: | :---: |
-| **中文原版 (`CN-Raw`)** · `B.0.1` | `植物大战僵尸 · 精华版` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.1.apk` | `357.96 MiB` | [<img src="assets/btn-dl-cn-stable.svg" height="30" alt="下载中文原版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.1/PvZ-Ultimate-2.4.3-CN-Raw-B.0.1.apk) |
-| **英文版 (`EN`)** · `B.0.1` | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-B.0.1.apk` | `358.43 MiB` | [<img src="assets/btn-dl-en-stable.svg" height="30" alt="下载英文版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.1/PvZ-Ultimate-2.4.3-EN-B.0.1.apk) |
-| **越南语版 (`VI`)** · `B.0.1` | `PvZ Tinh Hoa` | `PvZ-Ultimate-2.4.3-VI-B.0.1.apk` | `370.44 MiB` | [<img src="assets/btn-dl-vi-stable.svg" height="30" alt="下载越南语版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.1/PvZ-Ultimate-2.4.3-VI-B.0.1.apk) |
+| **中文原版 (`CN-Raw`)** · `B.0.2` | `植物大战僵尸 · 精华版` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `357.96 MiB` | [<img src="assets/btn-dl-cn-stable.svg" height="30" alt="下载中文原版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk) |
+| **英文版 (`EN`)** · `B.0.2` | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `358.43 MiB` | [<img src="assets/btn-dl-en-stable.svg" height="30" alt="下载英文版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-EN-B.0.2.apk) |
+| **越南语版 (`VI`)** · `B.0.2` | `PvZ Tinh Hoa` | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `378.37 MiB` | [<img src="assets/btn-dl-vi-stable.svg" height="30" alt="下载越南语版"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-VI-B.0.2.apk) |
 
 ### SHA-256 校验值
 
 | 文件 | 精确字节数 | SHA-256 |
 | :--- | :---: | :--- |
-| `PvZ-Ultimate-2.4.3-CN-Raw-B.0.1.apk` | `375,352,954` | `212d9ae523e4b44a0dbe40959dfdef76253407dd2ebef1ea03dd49cec9db8e36` |
-| `PvZ-Ultimate-2.4.3-EN-B.0.1.apk` | `375,844,477` | `accbf1293b794ce10c2b0d54cb7c9702e40ea548f4cdd681a999ac403f91d387` |
-| `PvZ-Ultimate-2.4.3-VI-B.0.1.apk` | `388,431,482` | `24905a6120cce01aa17145ad3f7af813a56401e6df2d424f81518028eaecf246` |
+| `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `375,352,954` | `212d9ae523e4b44a0dbe40959dfdef76253407dd2ebef1ea03dd49cec9db8e36` |
+| `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `375,844,477` | `accbf1293b794ce10c2b0d54cb7c9702e40ea548f4cdd681a999ac403f91d387` |
+| `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `396,754,554` | `a9b216f47007926358a56d1c4eb9f56aaa852c66c4d8017318cb7250521d7a6e` |
 
 ---
 

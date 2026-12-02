@@ -42,7 +42,21 @@ OUTPUT_DIR = os.path.join(WORKSPACE, "output")
 
 FONT_BOLD = r"D:\Torotic\PC\PVZ\pvz-hybrid-classic-workspace\tools\PvZ2_VH_Bold.ttf"
 FONT_BODY = r"D:\Torotic\PC\PVZ\pvz-gacha-android\tools\fonts\NotoSans-Medium.ttf"
+VI_FONTS_DIR = os.path.join(WORKSPACE, "work", "vi_fonts")
 NOTO_LICENSE = r"D:\Torotic\PC\PVZ\pvz-gacha-android\tools\fonts\OFL.txt"
+
+VI_STRING_OVERRIDES = {
+    "NEW_OPTIONS_LANGUAGE_ENGLISH": "Tiếng Việt",
+    "NEW_OPTIONS_LANGUAGE_CHINESE": "Tiếng Việt",
+    "NEW_OPTIONS_LANGUAGE_TRADITIONAL_CHINESE": "Tiếng Việt",
+    "NEW_OPTIONS_LANGUAGE_SPANISH": "Tiếng Việt",
+    "NEW_OPTIONS_USER_DATA_FORMAT": "Định dạng hồ sơ",
+    "NEW_OPTIONS_LEVEL_DATA_FORMAT": "Định dạng màn",
+    "ALMANAC_INDEX": "MỤC LỤC",
+    "BACK_TO_GAME": "Tiếp Tục Chơi",
+    "NEW_OPTIONS_SEED_BANK_TOP": "Ở trên",
+    "NEW_OPTIONS_MAIN_MENU_ZOMBIE_HAND": "Tay Zombie",
+}
 
 JAVA_EXE = r"D:\LDHeagon\tools\jdk-21.0.12.1+1\bin\java.exe"
 UBER_SIGNER = r"D:\Torotic\PC\PVZ\pvz-fusion-en-workspace\tools\uber-apk-signer.jar"
@@ -108,6 +122,7 @@ def load_vi_translations() -> dict[str, str]:
         p = os.path.join(sub_dir, f"vi_{ci}.json")
         if os.path.exists(p):
             merged.update(json.load(open(p, "r", encoding="utf-8")))
+    merged.update(VI_STRING_OVERRIDES)
     return merged
 
 
@@ -165,33 +180,36 @@ def build_polished_en_bytes(en_items: list[tuple[str, str]]) -> bytes:
 
 
 def make_font_patches(locale_folder: str, rsg_suffix: str) -> dict[str, dict[str, bytes]]:
-    bold_b = open(FONT_BOLD, "rb").read()
-    body_b = open(FONT_BODY, "rb").read()
+    briannetod_body = open(os.path.join(VI_FONTS_DIR, "vi_briannetod_body.ttf"), "rb").read()
+    dwarven = open(os.path.join(VI_FONTS_DIR, "vi_dwarventodcraft.ttf"), "rb").read()
+    terror = open(os.path.join(VI_FONTS_DIR, "vi_houseofterror.ttf"), "rb").read()
+    briannetod_title = open(os.path.join(VI_FONTS_DIR, "vi_briannetod_title.ttf"), "rb").read()
+    continuum_pico = open(os.path.join(VI_FONTS_DIR, "vi_continuum_pico.ttf"), "rb").read()
     lf = locale_folder.upper()
 
     loading_fonts = {
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_BRIANNETOD8.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_BRIANNETOD12.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT12.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT15.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT18.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT24.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR16.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR20.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR24.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR28.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_CONTINUUMBOLD14.TTF": body_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_CONTINUUMBOLD14OUTLINE.TTF": body_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129.TTF": body_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129_BIG.TTF": body_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129_SMALL.TTF": body_b,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_BRIANNETOD8.TTF": briannetod_body,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_BRIANNETOD12.TTF": briannetod_body,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT12.TTF": dwarven,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT15.TTF": dwarven,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT18.TTF": dwarven,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_DWARVENTODCRAFT24.TTF": dwarven,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR16.TTF": terror,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR20.TTF": terror,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR24.TTF": terror,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_HOUSEOFTERROR28.TTF": terror,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_CONTINUUMBOLD14.TTF": continuum_pico,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_CONTINUUMBOLD14OUTLINE.TTF": continuum_pico,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129.TTF": continuum_pico,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129_BIG.TTF": continuum_pico,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADINGFONTS\\FONT_PICO129_SMALL.TTF": continuum_pico,
     }
     loaderbar_fonts = {
-        f"LOCALES\\{lf}\\FONTS\\600\\LOADERBARFONT\\FONT_BRIANNETOD16.TTF": bold_b,
+        f"LOCALES\\{lf}\\FONTS\\600\\LOADERBARFONT\\FONT_BRIANNETOD16.TTF": briannetod_title,
     }
     credits_fonts = {
-        f"LOCALES\\{lf}\\FONTS\\600\\DELAYLOAD_CREDITS\\FONT_BRIANNETOD32.TTF": bold_b,
-        f"LOCALES\\{lf}\\FONTS\\600\\DELAYLOAD_CREDITS\\FONT_BRIANNETOD32BLACK.TTF": bold_b,
+        f"LOCALES\\{lf}\\FONTS\\600\\DELAYLOAD_CREDITS\\FONT_BRIANNETOD32.TTF": briannetod_title,
+        f"LOCALES\\{lf}\\FONTS\\600\\DELAYLOAD_CREDITS\\FONT_BRIANNETOD32BLACK.TTF": briannetod_title,
     }
     return {
         f"LoadingFonts_Fonts_600_{rsg_suffix}": loading_fonts,

@@ -2645,7 +2645,7 @@ CHẠM ĐỂ BẮT ĐẦU!
 ĐANG TẢI...
 
 [BACK_TO_GAME]
-Quay Lại Trận Đấu
+Tiếp Tục Chơi
 
 [RESTART_LEVEL_BUTTON]
 Chơi Lại Màn
@@ -5537,7 +5537,7 @@ Sổ Tay
 ĐÓNG
 
 [ALMANAC_INDEX]
-MỤC LỤC SỔ TAY
+MỤC LỤC
 
 [ALMANAC_TITLE_INDEX]
 Sổ Tay Ngoại Ô - Mục Lục
@@ -8321,16 +8321,16 @@ Không thể xuất tệp ZIP bản lưu.
 Giới thiệu
 
 [NEW_OPTIONS_LANGUAGE_CHINESE]
-Tiếng Trung giản thể
+Tiếng Việt
 
 [NEW_OPTIONS_LANGUAGE_ENGLISH]
-Tiếng Anh
+Tiếng Việt
 
 [NEW_OPTIONS_LANGUAGE_SPANISH]
-Tiếng Tây Ban Nha
+Tiếng Việt
 
 [NEW_OPTIONS_LANGUAGE_TRADITIONAL_CHINESE]
-Tiếng Trung phồn thể
+Tiếng Việt
 
 [NEW_OPTIONS_LOW_LATENCY_AUDIO]
 Âm thanh độ trễ thấp
@@ -8361,7 +8361,7 @@ Chú giải
 Gợi ý nút tay cầm
 
 [NEW_OPTIONS_MAIN_MENU_ZOMBIE_HAND]
-Tay Zombie Phiêu Lưu
+Tay Zombie
 
 [NEW_OPTIONS_ZOMBIE_APPEARANCE]
 Kiểu đầu Zombie
@@ -8398,7 +8398,7 @@ khay hạt giống
 Bên trái
 
 [NEW_OPTIONS_SEED_BANK_TOP]
-Phía trên
+Ở trên
 
 [WARNING_LEFT_SEED_BANK_NARROW_SCREEN]
 Màn hình hiện khá hẹp. Khay hạt giống bên trái có thể che một phần sân hoặc nút điều khiển. Bạn có chắc muốn chuyển khay sang bên trái?
@@ -8428,10 +8428,10 @@ Hồi thẻ và máu
 Nút S/L
 
 [NEW_OPTIONS_USER_DATA_FORMAT]
-Định dạng dữ liệu hồ sơ
+Định dạng hồ sơ
 
 [NEW_OPTIONS_LEVEL_DATA_FORMAT]
-Định dạng dữ liệu màn
+Định dạng màn
 
 [NEW_OPTIONS_FORMAT_MESSAGEPACK]
 MessagePack
