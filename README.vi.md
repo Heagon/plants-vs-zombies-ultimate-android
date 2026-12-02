@@ -2,7 +2,7 @@
 
 Kho tải không chính thức **Plants vs. Zombies: Ultimate** (`植物大战僵尸精华版` / `Bản Tinh Hoa`) cho Android với đầy đủ 3 phiên bản ngôn ngữ: **Tiếng Việt (Việt hóa)**, **Tiếng Anh (English)** và **Tiếng Trung gốc (`CN-Raw`)**.
 
-[Tải APK](#downloads) · [Hướng dẫn cài đặt](docs/INSTALL.md) · [English](README.md) · [简体中文](README.cn.md) · [Ghi công & nguồn chính chủ](CREDITS.md#original-sources) · [Lịch sử bản dựng](CHANGELOG.md)
+[Tải APK](#downloads) · [Hướng dẫn cài đặt](docs/INSTALL.md) · [English](README.md) · [简体中文](README.cn.md) · [Ghi công & nguồn chính chủ](CREDITS.md#original-sources) · [Lịch sử bản dựng](CHANGELOG.md) · [Trang tải 5 game PVZ](https://heagon.github.io/plants-vs-zombies-fusion-android/?lang=vi)
 
 <div align="center">
 

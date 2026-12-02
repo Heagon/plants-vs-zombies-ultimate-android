@@ -2,7 +2,7 @@
 
 Unofficial Plants vs. Zombies: Ultimate (`植物大战僵尸精华版` / `Bản Tinh Hoa`) Android APK downloads in English, Vietnamese (Việt hóa), and original Simplified Chinese (`CN-Raw`).
 
-[Download APK](#downloads) · [Install guide](docs/INSTALL.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.cn.md) · [Credits & original sources](CREDITS.md#original-sources) · [Build history](CHANGELOG.md)
+[Download APK](#downloads) · [Install guide](docs/INSTALL.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.cn.md) · [Credits & original sources](CREDITS.md#original-sources) · [Build history](CHANGELOG.md) · [All five PvZ games](https://heagon.github.io/plants-vs-zombies-fusion-android/?lang=en)
 
 <div align="center">
 

@@ -2,7 +2,7 @@
 
 非官方 **植物大战僵尸精华版**（`PvZ Ultimate`）Android 三语安装包发布仓库，提供 **原版简体中文（`CN-Raw`）**、**英文版（`EN`）** 与 **越南语完整汉化/越化版（`VI`）**。
 
-[下载 APK](#downloads) · [安装指南](docs/INSTALL.md) · [English](README.md) · [Tiếng Việt](README.vi.md) · [原作者与致谢](CREDITS.md#original-sources) · [更新日志](CHANGELOG.md)
+[下载 APK](#downloads) · [安装指南](docs/INSTALL.md) · [English](README.md) · [Tiếng Việt](README.vi.md) · [原作者与致谢](CREDITS.md#original-sources) · [更新日志](CHANGELOG.md) · [五款 PvZ 下载总页](https://heagon.github.io/plants-vs-zombies-fusion-android/?lang=cn)
 
 <div align="center">
 
