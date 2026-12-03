@@ -17,8 +17,8 @@ Unofficial Plants vs. Zombies: Ultimate (`植物大战僵尸精华版` / `Bản 
 </p>
 
 <p>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.2"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.2"><img src="https://img.shields.io/badge/Release-B.0.2-8957e5?style=flat-square" alt="Release B.0.2"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Release-B.0.3%20(EN--VI--ZH)-8957e5?style=flat-square" alt="Release B.0.3"/></a>
   <img src="https://img.shields.io/badge/Strings-3,116%20Localized-d29922?style=flat-square" alt="3,116 Strings"/>
   <img src="https://img.shields.io/badge/Fonts-18%20TTF%20VI-1f6feb?style=flat-square" alt="18 TTF Fonts"/>
   <img src="https://img.shields.io/badge/Arch-ARM64%20%2B%20x64-6e7681?style=flat-square" alt="ARM64 + x64"/>
@@ -31,10 +31,11 @@ Unofficial Plants vs. Zombies: Ultimate (`植物大战僵尸精华版` / `Bản 
 <a id="downloads"></a>
 ## APK Downloads
 
-Release `v2.4.3-B.0.2` provides all three Android APKs (`EN`, `VI`, and `CN-Raw`). All three APKs share the same package ID (`com.ultimate.pvz`), Android `versionCode`, and Heagon's unified release signing certificate, allowing **in-place language switching (`EN` ↔ `VI` ↔ `CN-Raw`) while preserving player save data**. See the [installation & save-preservation guide](docs/INSTALL.md).
+Release `v2.4.3-B.0.3` introduces the **All-in-One Multi-Language APK (`EN-VI-ZH`)** — switch directly between **English**, **Vietnamese (`Tiếng Việt`)**, **Simplified Chinese (`简体中文`)**, and **Traditional Chinese (`繁體中文`)** inside **Options → General → Language** (restart game to apply) without installing separate APKs. It shares the same package ID (`com.ultimate.pvz`), `versionCode`, and Heagon release certificate as `B.0.2`, so upgrading preserves player save data. See the [installation & save-preservation guide](docs/INSTALL.md).
 
 | Edition | App Name | Package File | Size | Download |
 | :--- | :--- | :--- | :---: | :---: |
+| **All-in-One (`EN / VI / ZH`)** · `B.0.3` ⭐ | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `373.54 MiB` | [**Download EN-VI-ZH (`B.0.3`)**](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.3/PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk) |
 | **English** · `B.0.2` | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `358.43 MiB` | [<img src="assets/btn-dl-en-stable.svg" height="30" alt="Download EN"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-EN-B.0.2.apk) |
 | **Vietnamese** · `B.0.2` | `PvZ Tinh Hoa` | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `378.37 MiB` | [<img src="assets/btn-dl-vi-stable.svg" height="30" alt="Download VI"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-VI-B.0.2.apk) |
 | **Chinese Raw** · `B.0.2` | `植物大战僵尸 · 精华版` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `357.96 MiB` | [<img src="assets/btn-dl-cn-stable.svg" height="30" alt="Download CN-Raw"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk) |
@@ -43,6 +44,7 @@ Release `v2.4.3-B.0.2` provides all three Android APKs (`EN`, `VI`, and `CN-Raw`
 
 | File | Exact Byte Size | SHA-256 Checksum |
 | :--- | :---: | :--- |
+| `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `391,687,805` | `a218f80731f8566d1293ea6ce53ea4083401e1282dd443eef2825a4a1c7bff20` |
 | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `375,844,477` | `accbf1293b794ce10c2b0d54cb7c9702e40ea548f4cdd681a999ac403f91d387` |
 | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `396,754,554` | `a9b216f47007926358a56d1c4eb9f56aaa852c66c4d8017318cb7250521d7a6e` |
 | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `375,352,954` | `212d9ae523e4b44a0dbe40959dfdef76253407dd2ebef1ea03dd49cec9db8e36` |

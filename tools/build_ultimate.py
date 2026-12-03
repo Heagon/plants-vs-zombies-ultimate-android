@@ -1,4 +1,4 @@
-"""Build and sign all three Android APK editions of PvZ Ultimate v2.4.3 (EN, VI, CN-Raw).
+"""Build and sign Android APK editions of PvZ Ultimate v2.4.3 (EN, VI, CN-Raw, EN-VI-ZH).
 
 - Unified Heagon release signing keystore (pvz-release.keystore) so EN <-> VI <-> CN-Raw
   share the exact same package ID (com.ultimate.pvz) and signing certificate for seamless
@@ -14,6 +14,10 @@
   * Polished English LawnStrings (3,116 keys, 0 CJK leaks).
 - CN-Raw edition:
   * Unmodified official main.rsb with unified Heagon release signature and Chinese launcher label.
+
+- EN-VI-ZH edition:
+  * English, Simplified Chinese, Traditional Chinese, and Vietnamese in one APK.
+  * Vietnamese strings, fonts, and textures use the Spanish locale slot.
 
 Usage:
   python -X utf8 build_ultimate.py --build-id B.0.1 --editions cn en vi
@@ -68,7 +72,7 @@ GAME_VERSION = "2.4.3"
 
 sys.path.insert(0, SCRIPT_DIR)
 sys.path.insert(0, r"d:\Torotic\PC\PVZ\pvz-gacha-workspace\scripts")
-from rsb_patcher import patch_rsb  # noqa: E402
+from rsb_patcher import patch_rsb, verify_rsb  # noqa: E402
 from repack import repack_apk  # noqa: E402
 
 
@@ -218,40 +222,51 @@ def make_font_patches(locale_folder: str, rsg_suffix: str) -> dict[str, dict[str
     }
 
 
-def load_rgba(png_name: str, expected_size: tuple[int, int]) -> bytes:
-    img = Image.open(os.path.join(VI_TEXTURES_DIR, png_name)).convert("RGBA")
+def load_rgba(png_name: str, expected_size: tuple[int, int], *, resize: bool = False) -> bytes:
+    with Image.open(os.path.join(VI_TEXTURES_DIR, png_name)) as source:
+        img = source.convert("RGBA")
     if img.size != expected_size:
-        raise ValueError(f"{png_name} size {img.size} != expected {expected_size}")
+        if not resize:
+            raise ValueError(f"{png_name} size {img.size} != expected {expected_size}")
+        img = img.resize(expected_size, Image.Resampling.LANCZOS)
     return img.tobytes("raw", "RGBA")
 
 
-def make_vi_p1_patches() -> dict[str, dict[str, bytes]]:
-    return {
-        "LoaderBarFont_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\LOADERBARFONT\\NOATLAS\\PVZ_LOGO.PTX": load_rgba("PVZ_LOGO.png", (952, 225)),
-        },
-        "DelayLoad_ZombieNote1_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIENOTE1\\NOATLAS\\ZOMBIENOTE1.PTX": load_rgba("ZOMBIENOTE1.png", (537, 344)),
-        },
-        "DelayLoad_ZombieNote2_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIENOTE2\\NOATLAS\\ZOMBIENOTE2.PTX": load_rgba("ZOMBIENOTE2.png", (550, 343)),
-        },
-        "DelayLoad_ZombieNote3_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIENOTE3\\NOATLAS\\ZOMBIENOTE3.PTX": load_rgba("ZOMBIENOTE3.png", (574, 361)),
-        },
-        "DelayLoad_ZombieNote4_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIENOTE4\\NOATLAS\\ZOMBIENOTE4.PTX": load_rgba("ZOMBIENOTE4.png", (575, 356)),
-        },
-        "DelayLoad_ZombieFinalNote_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIEFINALNOTE\\NOATLAS\\ZOMBIEFINALNOTE.PTX": load_rgba("ZOMBIEFINALNOTE.png", (546, 321)),
-        },
-        "DelayLoad_ZombieNoteHelp_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_ZOMBIENOTEHELP\\NOATLAS\\ZOMBIENOTEHELP.PTX": load_rgba("ZOMBIENOTEHELP.png", (529, 323)),
-        },
-        "DelayLoad_Credits_600_ENUS": {
-            "LOCALES\\EN-US\\IMAGES\\600\\DELAYLOAD_CREDITS\\NOATLAS\\CREDITS_ZOMBIENOTE.PTX": load_rgba("CREDITS_ZOMBIENOTE.png", (537, 359)),
-        },
+def make_vi_p1_patches(*, use_eses: bool = False) -> dict[str, dict[str, bytes]]:
+    locale, suffix = ("ES-ES", "ESES") if use_eses else ("EN-US", "ENUS")
+    # RSG group, texture stem, ENUS dimensions, ESES dimensions.
+    textures = (
+        ("LoaderBarFont", "PVZ_LOGO", (952, 225), (952, 225)),
+        ("DelayLoad_ZombieNote1", "ZOMBIENOTE1", (537, 344), (536, 343)),
+        ("DelayLoad_ZombieNote2", "ZOMBIENOTE2", (550, 343), (550, 343)),
+        ("DelayLoad_ZombieNote3", "ZOMBIENOTE3", (574, 361), (573, 360)),
+        ("DelayLoad_ZombieNote4", "ZOMBIENOTE4", (575, 356), (573, 355)),
+        ("DelayLoad_ZombieFinalNote", "ZOMBIEFINALNOTE", (546, 321), (437, 257)),
+        ("DelayLoad_ZombieNoteHelp", "ZOMBIENOTEHELP", (529, 323), (528, 322)),
+        ("DelayLoad_Credits", "CREDITS_ZOMBIENOTE", (537, 359), (536, 358)),
+    )
+    patches = {}
+    for group, stem, enus_size, eses_size in textures:
+        path = f"LOCALES\\{locale}\\IMAGES\\600\\{group.upper()}\\NOATLAS\\{stem}.PTX"
+        size = eses_size if use_eses else enus_size
+        patches[f"{group}_600_{suffix}"] = {path: load_rgba(f"{stem}.png", size, resize=use_eses)}
+    return patches
+
+
+def build_multi_strings(en_items: list[tuple[str, str]], vi_bytes: bytes) -> dict[str, bytes]:
+    spanish_key = "NEW_OPTIONS_LANGUAGE_SPANISH"
+    strings = {
+        "LAWNSTRINGS_EN.TXT": build_polished_en_bytes(
+            [(key, "Vietnamese" if key == spanish_key else value) for key, value in en_items]
+        ),
+        "LAWNSTRINGS_ES.TXT": vi_bytes,
     }
+    for filename, label in (("LAWNSTRINGS_ZH_CN.TXT", "越南语"), ("LAWNSTRINGS_ZH_TW.TXT", "越南語")):
+        items = parse_lawnstrings_ordered(os.path.join(EXTRACTED_STRINGS, filename))
+        strings[filename] = serialize_lawnstrings(
+            [(key, label if key == spanish_key else value) for key, value in items]
+        )
+    return strings
 
 
 def sign_apk(unsigned_apk: str, final_apk: str) -> tuple[int, str]:
@@ -307,48 +322,64 @@ def build_edition(lang: str, build_id: str) -> tuple[str, int, str]:
         en_bytes = build_polished_en_bytes(en_items)
         dst_rsb = os.path.join(WORK_DIR, "main_en.rsb")
         stats = patch_rsb(SRC_RSB, dst_rsb, p0_patches={"ResidentFileGroup": {"LAWNSTRINGS_EN.TXT": en_bytes}})
+        verify_rsb(SRC_RSB, dst_rsb, stats.keys())
         print("  RSB patched:", stats)
         repack_apk(SRC_APK, unsigned_apk, {"assets/main.rsb": open(dst_rsb, "rb").read()})
         final_apk = os.path.join(OUTPUT_DIR, f"PvZ-Ultimate-{GAME_VERSION}-EN-{build_id}.apk")
         sz, digest = sign_apk(unsigned_apk, final_apk)
         return final_apk, sz, digest
 
-    if lang == "vi":
-        print("\n=== Building VI Edition ===")
+    if lang in ("vi", "multi"):
+        edition = "EN-VI-ZH" if lang == "multi" else "VI"
+        print(f"\n=== Building {edition} Edition ===")
         vi_map = load_vi_translations()
+        if lang == "multi":
+            vi_map.update({
+                "NEW_OPTIONS_LANGUAGE_ENGLISH": "English",
+                "NEW_OPTIONS_LANGUAGE_CHINESE": "Tiếng Trung (Giản thể)",
+                "NEW_OPTIONS_LANGUAGE_TRADITIONAL_CHINESE": "Tiếng Trung (Phồn thể)",
+                "NEW_OPTIONS_LANGUAGE_SPANISH": "Tiếng Việt",
+            })
         vi_items = validate_vi_translations(en_items, vi_map)
         vi_bytes = serialize_lawnstrings(vi_items)
-        # Save compiled LAWNSTRINGS_VI.TXT for repo archival
-        with open(os.path.join(TRANSLATIONS_DIR, "LAWNSTRINGS_VI.TXT"), "wb") as f:
-            f.write(vi_bytes)
 
-        p0_patches: dict[str, dict[str, bytes]] = {
-            "ResidentFileGroup": {
-                "LAWNSTRINGS_EN.TXT": vi_bytes,
-                "LAWNSTRINGS_ZH_CN.TXT": vi_bytes,
-                "LAWNSTRINGS_ZH_TW.TXT": vi_bytes,
-                "LAWNSTRINGS_ES.TXT": vi_bytes,
+        if lang == "multi":
+            p0_patches = {"ResidentFileGroup": build_multi_strings(en_items, vi_bytes)}
+            p0_patches.update(make_font_patches("es-es", "ESES"))
+        else:
+            # Save compiled LAWNSTRINGS_VI.TXT for repo archival
+            with open(os.path.join(TRANSLATIONS_DIR, "LAWNSTRINGS_VI.TXT"), "wb") as f:
+                f.write(vi_bytes)
+            p0_patches = {
+                "ResidentFileGroup": {
+                    "LAWNSTRINGS_EN.TXT": vi_bytes,
+                    "LAWNSTRINGS_ZH_CN.TXT": vi_bytes,
+                    "LAWNSTRINGS_ZH_TW.TXT": vi_bytes,
+                    "LAWNSTRINGS_ES.TXT": vi_bytes,
+                }
             }
-        }
-        p0_patches.update(make_font_patches("en-us", "ENUS"))
-        p0_patches.update(make_font_patches("zh-cn", "ZHCN"))
-        p1_patches = make_vi_p1_patches()
+            p0_patches.update(make_font_patches("en-us", "ENUS"))
+            p0_patches.update(make_font_patches("zh-cn", "ZHCN"))
 
-        dst_rsb = os.path.join(WORK_DIR, "main_vi.rsb")
+        p1_patches = make_vi_p1_patches(use_eses=lang == "multi")
+        dst_rsb = os.path.join(WORK_DIR, f"main_{lang}.rsb")
         stats = patch_rsb(SRC_RSB, dst_rsb, p0_patches=p0_patches, p1_patches=p1_patches)
+        verify_rsb(SRC_RSB, dst_rsb, stats.keys())
         print("  RSB patched:", len(stats), "RSG groups")
 
-        manifest = patch_manifest_label(orig_manifest, "PvZ Tinh Hoa")
+        replacements = {"assets/main.rsb": open(dst_rsb, "rb").read()}
+        if lang == "vi":
+            replacements["AndroidManifest.xml"] = patch_manifest_label(orig_manifest, "PvZ Tinh Hoa")
         additions = {}
         if os.path.exists(NOTO_LICENSE):
             additions["assets/licenses/NotoSans-OFL.txt"] = open(NOTO_LICENSE, "rb").read()
         repack_apk(
             SRC_APK,
             unsigned_apk,
-            {"assets/main.rsb": open(dst_rsb, "rb").read(), "AndroidManifest.xml": manifest},
+            replacements,
             additions=additions,
         )
-        final_apk = os.path.join(OUTPUT_DIR, f"PvZ-Ultimate-{GAME_VERSION}-VI-{build_id}.apk")
+        final_apk = os.path.join(OUTPUT_DIR, f"PvZ-Ultimate-{GAME_VERSION}-{edition}-{build_id}.apk")
         sz, digest = sign_apk(unsigned_apk, final_apk)
         return final_apk, sz, digest
 
@@ -356,10 +387,14 @@ def build_edition(lang: str, build_id: str) -> tuple[str, int, str]:
 
 
 def main():
+    global OUTPUT_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("--build-id", default="B.0.1")
-    ap.add_argument("--editions", nargs="+", default=["cn", "en", "vi"], choices=["cn", "en", "vi"])
+    ap.add_argument("--editions", nargs="+", default=["cn", "en", "vi"], choices=["cn", "en", "vi", "multi"])
+    ap.add_argument("--output-dir", default=OUTPUT_DIR)
     args = ap.parse_args()
+    OUTPUT_DIR = os.path.abspath(args.output_dir)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     results = {}
     for lang in args.editions:

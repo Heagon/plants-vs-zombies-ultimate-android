@@ -4,6 +4,23 @@ All notable releases of **Plants vs. Zombies: Ultimate Android APK (EN / VI / CN
 
 ---
 
+## `v2.4.3-B.0.3` — All-in-One Multi-Language APK (`EN` / `VI` / `ZH-CN` / `ZH-TW`)
+
+### Added
+- **Single-APK In-Game Language Switching (`PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk`):**
+  - Switch directly between **English**, **Vietnamese (`Tiếng Việt`)**, **Simplified Chinese (`简体中文`)**, and **Traditional Chinese (`繁體中文`)** in **Options → General → Language** (takes effect after restarting the game) without downloading or installing separate APKs.
+  - Repurposes the `ESES` locale slot inside `assets/main.rsb` for 100% Vietnamese (`3,116 / 3,116` keys, `18` calibrated StbTrueType Vietnamese TTF fonts, and `8` Vietnamese NoAtlas PTX textures resized to exact `ESES` RSB dimensions) while keeping `ENUS`, `ZHCN`, and `ZHTW` native strings, fonts, and artwork intact.
+  - Localized the Vietnamese option label cleanly per locale font (`Vietnamese` in EN, `越南语` in ZH-CN, `越南語` in ZH-TW, `Tiếng Việt` in VI) to prevent tofu glyphs in any language.
+  - Shares the exact same package ID (`com.ultimate.pvz`), `versionCode`, and Heagon release certificate as `B.0.2` for save-safe in-place upgrades.
+- **Hardened RSB Patcher (`tools/rsb_patcher.py`, `tools/build_ultimate.py`):**
+  - Added zero-silent-skip assertions for RSG groups and `p0`/`p1` trie paths, plus `verify_rsb()` integrity verification (4 KiB RSG alignment, mirrored RSG headers, AutoPool sizes, and byte-for-byte equality for untouched RSGs).
+
+### Real-Device Verification (`TECNO LG8n`, `arm64-v8a` — 2 Full Rounds)
+- Verified `adb install -r` save preservation (`Carrotillery!` profile intact across installs and all language switches), full `EN → VI → ZH-CN → ZH-TW → VI` switching cycle, Title (`Bản Tinh Hoa` / `Ultimate` / `精华版` / `精華版`), Options, Save Data tab, Adventure Level 1-1 live gameplay, and `0` fatal crashes in `adb logcat`.
+- Note: In the All-in-One APK, the Vietnamese mode reuses the `ESES` slot, so baked Main Menu tombstone artwork retains the slot's original atlas to guarantee pixel-perfect UV alignment; players who want fixed-VI with English tombstones can continue using `v2.4.3-B.0.2`.
+
+---
+
 ## `v2.4.3-B.0.2` — Calibrated Vietnamese Typography, Almanac Fit & UI Polish
 
 ### Fixed & Improved (`VI`)

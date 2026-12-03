@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import os
 import struct
+from typing import BinaryIO, Collection
+
 from compression import zstd
 
 
@@ -57,6 +59,10 @@ def rebuild_rsg_p0(
     header_buf = bytearray(rsg_bytes[:hdr_len])
     fl_buf = bytearray(rsg_bytes[fl_off : fl_off + fl_len])
     entries = parse_rsg_trie(fl_buf)
+    entry_paths = {path.upper().replace("/", "\\") for path, ftype, *_ in entries if ftype == 0}
+    unmatched = rep_upper.keys() - entry_paths
+    if unmatched:
+        raise RuntimeError(f"Unmatched p0 replacement paths: {', '.join(sorted(unmatched))}")
 
     # Decompress existing p0
     if p0_zlen > 0:
@@ -79,7 +85,7 @@ def rebuild_rsg_p0(
     for path, ftype, foff, flen, meta_off, _ in entries:
         if ftype != 0:
             continue
-        key = path.upper()
+        key = path.upper().replace("/", "\\")
         if key in rep_upper:
             payload = rep_upper[key]
             if payload in rep_dedup:
@@ -166,6 +172,10 @@ def rebuild_rsg_p1_uncompressed(
     header_buf = bytearray(rsg_bytes[:hdr_len])
     fl_buf = bytearray(rsg_bytes[fl_off : fl_off + fl_len])
     entries = parse_rsg_trie(fl_buf)
+    entry_paths = {path.upper().replace("/", "\\") for path, ftype, *_ in entries if ftype == 1}
+    unmatched = rep_upper.keys() - entry_paths
+    if unmatched:
+        raise RuntimeError(f"Unmatched p1 replacement paths: {', '.join(sorted(unmatched))}")
 
     p0_raw = rsg_bytes[p0_off : p0_off + p0_zlen] if p0_zlen > 0 else b""
     new_p1 = bytearray()
@@ -173,7 +183,7 @@ def rebuild_rsg_p1_uncompressed(
     for path, ftype, foff, flen, meta_off, _ in entries:
         if ftype != 1:
             continue
-        key = path.upper()
+        key = path.upper().replace("/", "\\")
         if key not in rep_upper:
             raise KeyError(f"Missing p1 replacement for {path}")
         payload = rep_upper[key]
@@ -221,11 +231,66 @@ def rebuild_rsg_p1_uncompressed(
     return bytes(out)
 
 
+def _read_rsb_metadata(fin: BinaryIO) -> tuple[bytearray, list[tuple[int, str, int, int, int]]]:
+    header_size = struct.unpack_from("<I", fin.read(16), 0x0C)[0]
+    fin.seek(0)
+    hdr = bytearray(fin.read(header_size))
+    rsg_num, rsg_info_off, rsg_info_len = struct.unpack_from("<III", hdr, 0x28)
+    rsg_meta = []
+    for i in range(rsg_num):
+        off = rsg_info_off + i * rsg_info_len
+        name = hdr[off : off + 128].split(b"\x00", 1)[0].decode("utf-8", "replace")
+        rsg_off, rsg_len, pool_idx = struct.unpack_from("<III", hdr, off + 128)
+        rsg_meta.append((off, name, rsg_off, rsg_len, pool_idx))
+    return hdr, rsg_meta
+
+
+def copy_rsg_p1_from(dst_rsg: bytes, src_rsg: bytes) -> bytes:
+    """Copy raw p1 payload + header tail + p1 metadata from src_rsg into dst_rsg (preserving dst_rsg trie)."""
+    d_flags, d_hl, d_p0o, d_p0z, d_p0u, d_p0u2, d_p1o, d_p1z, d_p1u = struct.unpack_from("<9I", dst_rsg, 0x10)
+    s_flags, s_hl, s_p0o, s_p0z, s_p0u, s_p0u2, s_p1o, s_p1z, s_p1u = struct.unpack_from("<9I", src_rsg, 0x10)
+    d_fl_len, d_fl_off = struct.unpack_from("<II", dst_rsg, 0x48)
+    s_fl_len, s_fl_off = struct.unpack_from("<II", src_rsg, 0x48)
+    if (d_hl, d_fl_off, d_fl_len, d_p0z, s_p0z, d_p1u) != (s_hl, s_fl_off, s_fl_len, 0, 0, s_p1u):
+        raise RuntimeError(
+            f"Incompatible RSG layout for p1 copy: dst={(d_hl, d_fl_off, d_fl_len, d_p0z, d_p1u)} "
+            f"vs src={(s_hl, s_fl_off, s_fl_len, s_p0z, s_p1u)}"
+        )
+    header_buf = bytearray(dst_rsg[:d_hl])
+    tail_start = d_fl_off + d_fl_len
+    if tail_start < d_hl:
+        header_buf[tail_start:d_hl] = src_rsg[tail_start:s_hl]
+    struct.pack_into(
+        "<9I",
+        header_buf,
+        0x10,
+        s_flags,
+        d_hl,
+        d_hl,
+        0,
+        0,
+        0,
+        s_p1o,
+        s_p1z,
+        s_p1u,
+    )
+    out = bytearray(header_buf)
+    pad = s_p1o - len(out)
+    if pad > 0:
+        out.extend(b"\x00" * pad)
+    out.extend(src_rsg[s_p1o : s_p1o + s_p1z])
+    end_pad = align4k(len(out)) - len(out)
+    if end_pad > 0:
+        out.extend(b"\x00" * end_pad)
+    return bytes(out)
+
+
 def patch_rsb(
     src_rsb: str,
     dst_rsb: str,
     p0_patches: dict[str, dict[str, bytes]] | None = None,
     p1_patches: dict[str, dict[str, bytes]] | None = None,
+    p1_copies: dict[str, str] | None = None,
     zstd_level: int = 3,
 ) -> dict[str, tuple[int, int]]:
     """Patch specified RSG groups inside src_rsb and write clean dst_rsb.
@@ -234,31 +299,25 @@ def patch_rsb(
     """
     p0_patches = p0_patches or {}
     p1_patches = p1_patches or {}
+    p1_copies = p1_copies or {}
     stats: dict[str, tuple[int, int]] = {}
 
     with open(src_rsb, "rb") as fin:
-        header_size = struct.unpack_from("<I", fin.read(16), 0x0C)[0]
-        fin.seek(0)
-        hdr = bytearray(fin.read(header_size))
-
-        rsg_num, rsg_info_off, rsg_info_len = struct.unpack_from("<III", hdr, 0x28)
-        ap_num, ap_info_off, ap_info_len = struct.unpack_from("<III", hdr, 0x48)
-
-        # Read all RSG metadata
-        rsg_meta = []
-        for i in range(rsg_num):
-            off = rsg_info_off + i * rsg_info_len
-            name = hdr[off : off + 128].split(b"\x00", 1)[0].decode("utf-8", "replace")
-            rsg_off, rsg_len, pool_idx = struct.unpack_from("<III", hdr, off + 128)
-            rsg_meta.append((i, off, name, rsg_off, rsg_len, pool_idx))
+        hdr, rsg_meta = _read_rsb_metadata(fin)
+        _, ap_info_off, ap_info_len = struct.unpack_from("<III", hdr, 0x48)
+        rsg_lookup = {name: (old_off, old_len) for _, name, old_off, old_len, _ in rsg_meta}
+        requested = p0_patches.keys() | p1_patches.keys() | p1_copies.keys() | set(p1_copies.values())
+        unmatched = requested - rsg_lookup.keys()
+        if unmatched:
+            raise RuntimeError(f"Unmatched RSG groups: {', '.join(sorted(unmatched))}")
 
         # Stream-write header placeholder then each RSG in original order
         os.makedirs(os.path.dirname(os.path.abspath(dst_rsb)), exist_ok=True)
         with open(dst_rsb, "wb") as fout:
             fout.write(hdr)
-            cur_off = header_size
+            cur_off = len(hdr)
 
-            for i, info_off, name, old_off, old_len, pool_idx in rsg_meta:
+            for info_off, name, old_off, old_len, pool_idx in rsg_meta:
                 assert cur_off % 4096 == 0, f"Unaligned RSG offset {cur_off}"
                 fin.seek(old_off)
                 rsg_data = fin.read(old_len)
@@ -266,6 +325,12 @@ def patch_rsb(
                 modified = False
                 if name in p0_patches:
                     rsg_data = rebuild_rsg_p0(rsg_data, p0_patches[name], zstd_level=zstd_level)
+                    modified = True
+                if name in p1_copies:
+                    s_off, s_len = rsg_lookup[p1_copies[name]]
+                    fin.seek(s_off)
+                    src_rsg_data = fin.read(s_len)
+                    rsg_data = copy_rsg_p1_from(rsg_data, src_rsg_data)
                     modified = True
                 if name in p1_patches:
                     rsg_data = rebuild_rsg_p1_uncompressed(rsg_data, p1_patches[name])
@@ -297,3 +362,43 @@ def patch_rsb(
             fout.write(hdr)
 
     return stats
+
+
+def verify_rsb(src_rsb: str, dst_rsb: str, touched_groups: Collection[str]) -> None:
+    """Check destination RSG offsets, mirrored headers, AutoPools and untouched packets."""
+    with open(src_rsb, "rb") as src, open(dst_rsb, "rb") as dst:
+        _, src_meta = _read_rsb_metadata(src)
+        hdr, dst_meta = _read_rsb_metadata(dst)
+        ap_num, ap_info_off, ap_info_len = struct.unpack_from("<III", hdr, 0x48)
+        dst_size = os.fstat(dst.fileno()).st_size
+        if len(src_meta) != len(dst_meta):
+            raise RuntimeError("Destination RSB group count differs from source")
+
+        for src_entry, dst_entry in zip(src_meta, dst_meta):
+            _, src_name, src_off, src_len, _ = src_entry
+            info_off, name, rsg_off, rsg_len, pool_idx = dst_entry
+            if name != src_name:
+                raise RuntimeError(f"Expected RSG group {src_name}, found {name}")
+            if rsg_off % 4096 or rsg_len % 4096:
+                raise RuntimeError(f"{name}: RSG offset or length is not 4 KiB aligned")
+            if rsg_off < len(hdr) or rsg_len < 0x48 or rsg_off + rsg_len > dst_size:
+                raise RuntimeError(f"{name}: RSG extends outside the packet area")
+            dst.seek(rsg_off)
+            rsg_header = dst.read(0x48)
+            if hdr[info_off + 140 : info_off + 196] != rsg_header[0x10:0x48]:
+                raise RuntimeError(f"{name}: RSG header mirror differs from packet header")
+
+            hdr_len, p0_ulen, p1_ulen = (
+                struct.unpack_from("<I", rsg_header, offset)[0] for offset in (0x14, 0x20, 0x30)
+            )
+            ap_off = ap_info_off + pool_idx * ap_info_len
+            if pool_idx >= ap_num or ap_off + 136 > len(hdr):
+                raise RuntimeError(f"{name}: invalid AutoPool index {pool_idx}")
+            if struct.unpack_from("<II", hdr, ap_off + 128) != (hdr_len + p0_ulen, p1_ulen):
+                raise RuntimeError(f"{name}: AutoPool sizes differ from packet sizes")
+
+            if name not in touched_groups:
+                src.seek(src_off)
+                dst.seek(rsg_off)
+                if src_len != rsg_len or src.read(src_len) != dst.read(rsg_len):
+                    raise RuntimeError(f"{name}: untouched RSG differs from source")
