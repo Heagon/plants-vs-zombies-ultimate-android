@@ -17,8 +17,8 @@ Unofficial Plants vs. Zombies: Ultimate (`植物大战僵尸精华版` / `Bản 
 </p>
 
 <p>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Release-B.0.3%20(EN--VI--ZH)-8957e5?style=flat-square" alt="Release B.0.3"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.4"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.4"><img src="https://img.shields.io/badge/Release-B.0.4%20(EN--VI--ZH)-8957e5?style=flat-square" alt="Release B.0.4"/></a>
   <img src="https://img.shields.io/badge/Strings-3,116%20Localized-d29922?style=flat-square" alt="3,116 Strings"/>
   <img src="https://img.shields.io/badge/Fonts-18%20TTF%20VI-1f6feb?style=flat-square" alt="18 TTF Fonts"/>
   <img src="https://img.shields.io/badge/Arch-ARM64%20%2B%20x64-6e7681?style=flat-square" alt="ARM64 + x64"/>
@@ -31,11 +31,11 @@ Unofficial Plants vs. Zombies: Ultimate (`植物大战僵尸精华版` / `Bản 
 <a id="downloads"></a>
 ## APK Downloads
 
-Release `v2.4.3-B.0.3` introduces the **All-in-One Multi-Language APK (`EN-VI-ZH`)** — switch directly between **English**, **Vietnamese (`Tiếng Việt`)**, **Simplified Chinese (`简体中文`)**, and **Traditional Chinese (`繁體中文`)** inside **Options → General → Language** (restart game to apply) without installing separate APKs. It shares the same package ID (`com.ultimate.pvz`), `versionCode`, and Heagon release certificate as `B.0.2`, so upgrading preserves player save data. See the [installation & save-preservation guide](docs/INSTALL.md).
+Release `v2.4.3-B.0.4` updates the **All-in-One Multi-Language APK (`EN-VI-ZH`)** by replacing all remaining Spanish UI atlases (`140` sprites across Main Menu, Challenge Cards, Zombatar, and Loading/Battle UI + `4` standalone textures) and fixing `29` mixed/English strings in Vietnamese mode — switch cleanly between **English**, **Vietnamese (`Tiếng Việt`)**, **Simplified Chinese (`简体中文`)**, and **Traditional Chinese (`繁體中文`)** inside **Options → General → Language** (restart game to apply) while preserving save data over `B.0.3` / `B.0.2`. See the [installation & save-preservation guide](docs/INSTALL.md).
 
 | Edition | App Name | Package File | Size | Download |
 | :--- | :--- | :--- | :---: | :---: |
-| **All-in-One (`EN / VI / ZH`)** · `B.0.3` ⭐ | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `373.54 MiB` | [**Download EN-VI-ZH (`B.0.3`)**](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.3/PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk) |
+| **All-in-One (`EN / VI / ZH`)** · `B.0.4` ⭐ | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk` | `397.58 MiB` | [**Download EN-VI-ZH (`B.0.4`)**](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.4/PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk) |
 | **English** · `B.0.2` | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `358.43 MiB` | [<img src="assets/btn-dl-en-stable.svg" height="30" alt="Download EN"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-EN-B.0.2.apk) |
 | **Vietnamese** · `B.0.2` | `PvZ Tinh Hoa` | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `378.37 MiB` | [<img src="assets/btn-dl-vi-stable.svg" height="30" alt="Download VI"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-VI-B.0.2.apk) |
 | **Chinese Raw** · `B.0.2` | `植物大战僵尸 · 精华版` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `357.96 MiB` | [<img src="assets/btn-dl-cn-stable.svg" height="30" alt="Download CN-Raw"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk) |
@@ -44,7 +44,7 @@ Release `v2.4.3-B.0.3` introduces the **All-in-One Multi-Language APK (`EN-VI-ZH
 
 | File | Exact Byte Size | SHA-256 Checksum |
 | :--- | :---: | :--- |
-| `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `391,687,805` | `a218f80731f8566d1293ea6ce53ea4083401e1282dd443eef2825a4a1c7bff20` |
+| `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk` | `416,890,493` | `9583dff5fd1982a7c4d3f559e038a57ddb5231c43e8e9b562160e675218a3d59` |
 | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `375,844,477` | `accbf1293b794ce10c2b0d54cb7c9702e40ea548f4cdd681a999ac403f91d387` |
 | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `396,754,554` | `a9b216f47007926358a56d1c4eb9f56aaa852c66c4d8017318cb7250521d7a6e` |
 | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `375,352,954` | `212d9ae523e4b44a0dbe40959dfdef76253407dd2ebef1ea03dd49cec9db8e36` |
@@ -55,7 +55,7 @@ Release `v2.4.3-B.0.3` introduces the **All-in-One Multi-Language APK (`EN-VI-ZH
 
 - **100% Text Localization (`3,116 / 3,116` Keys):** Every Plant & Zombie Almanac entry, Crazy Dave dialogue, Adventure/Chinese/Mini-Game/Puzzle/Survival/Ultimate Original/Co-op/VS/Online menu, Shop item, Zen Garden prompt, Hero console, and Options screen is localized with `0` missing keys, `0` tag/placeholder mismatches, and `0` CJK leaks in both `EN` and `VI`.
 - **Full Vietnamese TrueType Font Overhaul (`18` TTFs):** Replaced all 18 UI, HUD, Almanac, and Credits TrueType fonts in `VI` with `PvZ2_VH_Bold.ttf` and `NotoSans-Medium.ttf` (`0` missing Vietnamese diacritics).
-- **Localized Vietnamese UI Artwork (`8` NoAtlas PTX Textures):** Rebuilt `PVZ_LOGO` (*"Bản Tinh Hoa"*), `ZOMBIENOTE1..4`, `ZOMBIEFINALNOTE`, `ZOMBIENOTEHELP`, and `CREDITS_ZOMBIENOTE` cleanly inside `assets/main.rsb`.
+- **Localized Vietnamese UI Artwork (`140` Atlas Sprites + `12` NoAtlas PTX Textures):** Rebuilt Main Menu tombstones/woodsigns, Challenge cards, Zombatar UI, Loading/Battle prompts, `PVZ_LOGO` (*"Bản Tinh Hoa"*), `ZOMBIENOTE*`, and `ZOMBIESWON.PTX` cleanly inside `assets/main.rsb` (zero Spanish artwork remaining).
 - **Real-Device Verified (`TECNO LG8n`, `arm64-v8a`):** Tested across Title, Main Menu, Options, Help Note, Adventure Mode, Chinese Levels, More Games (Mini-Games / Puzzle / Survival), Ultimate Original, live battle gameplay, and in-place `EN` → `VI` → `CN-Raw` switching with save preservation.
 
 ---

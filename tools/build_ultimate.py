@@ -32,6 +32,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 from PIL import Image
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +65,7 @@ VI_STRING_OVERRIDES = {
 }
 
 JAVA_EXE = r"D:\LDHeagon\tools\jdk-21.0.12.1+1\bin\java.exe"
+BUILD_TOOLS = Path(r"D:\LDHeagon\tools\android-sdk\build-tools\34.0.0")
 UBER_SIGNER = r"D:\Torotic\PC\PVZ\pvz-fusion-en-workspace\tools\uber-apk-signer.jar"
 KEYSTORE = r"D:\Torotic\PC\PVZ\pvz-fusion-en-workspace\keystore\pvz-release.keystore"
 KS_ALIAS = "pvz-en"
@@ -73,6 +76,7 @@ GAME_VERSION = "2.4.3"
 sys.path.insert(0, SCRIPT_DIR)
 sys.path.insert(0, r"d:\Torotic\PC\PVZ\pvz-gacha-workspace\scripts")
 from rsb_patcher import patch_rsb, verify_rsb  # noqa: E402
+from build_vi_atlases import make_es_image_patches  # noqa: E402
 from repack import repack_apk  # noqa: E402
 
 
@@ -126,12 +130,14 @@ def load_vi_translations() -> dict[str, str]:
         p = os.path.join(sub_dir, f"vi_{ci}.json")
         if os.path.exists(p):
             merged.update(json.load(open(p, "r", encoding="utf-8")))
+    with open(os.path.join(TRANSLATIONS_DIR, "vi_b04_fixes.json"), encoding="utf-8") as fixes:
+        merged.update(json.load(fixes))
     merged.update(VI_STRING_OVERRIDES)
     return merged
 
 
 def validate_vi_translations(en_items: list[tuple[str, str]], vi_map: dict[str, str]) -> list[tuple[str, str]]:
-    tag_re = re.compile(r"\{[A-Za-z0-9_]+\}")
+    tag_re = re.compile(r"\{[^{}\n]+\}|%(?:\d+\$)?[-+#0-9.]*[a-zA-Z%]|</?[A-Za-z][^<>\n]*>")
     cjk_re = re.compile(r"[\u4e00-\u9fff]")
     missing = []
     tag_warnings = []
@@ -141,12 +147,10 @@ def validate_vi_translations(en_items: list[tuple[str, str]], vi_map: dict[str, 
     for k, en_val in en_items:
         if k not in vi_map:
             missing.append(k)
-            out.append((k, en_val))
             continue
         vi_val = str(vi_map[k]).strip()
         if en_val.strip() and not vi_val:
             missing.append(k)
-            vi_val = en_val
         en_tags = sorted(tag_re.findall(en_val))
         vi_tags = sorted(tag_re.findall(vi_val))
         if en_tags != vi_tags:
@@ -163,8 +167,10 @@ def validate_vi_translations(en_items: list[tuple[str, str]], vi_map: dict[str, 
         print("    Tag mismatch sample:")
         for k, et, vt in tag_warnings[:15]:
             print(f"      [{k}] en={et} vs vi={vt}")
+        raise RuntimeError(f"VI formatting tokens differ for {len(tag_warnings)} keys")
     if cjk_hits:
         print("    CJK hits sample:", cjk_hits[:10])
+        raise RuntimeError(f"VI has CJK text in {len(cjk_hits)} keys")
     return out
 
 
@@ -250,6 +256,8 @@ def make_vi_p1_patches(*, use_eses: bool = False) -> dict[str, dict[str, bytes]]
         path = f"LOCALES\\{locale}\\IMAGES\\600\\{group.upper()}\\NOATLAS\\{stem}.PTX"
         size = eses_size if use_eses else enus_size
         patches[f"{group}_600_{suffix}"] = {path: load_rgba(f"{stem}.png", size, resize=use_eses)}
+    if use_eses:
+        patches.update(make_es_image_patches(Path(SRC_RSB)))
     return patches
 
 
@@ -270,9 +278,26 @@ def build_multi_strings(en_items: list[tuple[str, str]], vi_bytes: bytes) -> dic
 
 
 def sign_apk(unsigned_apk: str, final_apk: str) -> tuple[int, str]:
-    sign_dir = os.path.join(WORK_DIR, "sign_tmp")
-    shutil.rmtree(sign_dir, ignore_errors=True)
-    os.makedirs(sign_dir, exist_ok=True)
+    if os.path.exists(final_apk):
+        raise FileExistsError(final_apk)
+    with tempfile.TemporaryDirectory(prefix="sign_", dir=WORK_DIR) as sign_dir:
+        return sign_and_publish(unsigned_apk, final_apk, sign_dir)
+
+
+def publish_signed_apk(signed_path: str, final_apk: str) -> None:
+    os.makedirs(os.path.dirname(final_apk), exist_ok=True)
+    with open(signed_path, "rb") as source:
+        # Create the file in the release directory so it inherits the Windows ACL.
+        destination = open(final_apk, "xb")
+        try:
+            with destination:
+                shutil.copyfileobj(source, destination, length=1024 * 1024)
+        except BaseException:
+            os.unlink(final_apk)
+            raise
+
+
+def sign_and_publish(unsigned_apk: str, final_apk: str, sign_dir: str) -> tuple[int, str]:
     cmd = [
         JAVA_EXE, "-jar", UBER_SIGNER,
         "-a", unsigned_apk,
@@ -289,8 +314,18 @@ def sign_apk(unsigned_apk: str, final_apk: str) -> tuple[int, str]:
     signed = [f for f in os.listdir(sign_dir) if f.endswith(".apk")]
     if not signed:
         raise RuntimeError(f"No signed APK found in {sign_dir}")
-    os.makedirs(os.path.dirname(final_apk), exist_ok=True)
-    shutil.move(os.path.join(sign_dir, signed[0]), final_apk)
+    signed_path = os.path.join(sign_dir, signed[0])
+    subprocess.run([str(BUILD_TOOLS / "zipalign.exe"), "-c", "-p", "4", signed_path], check=True)
+    verified = subprocess.run(
+        [JAVA_EXE, "-jar", str(BUILD_TOOLS / "lib" / "apksigner.jar"),
+         "verify", "--verbose", "--print-certs", signed_path],
+        check=True, capture_output=True, text=True,
+    )
+    for scheme in ("v2", "v3"):
+        if not re.search(rf"Verified using {scheme} scheme .*: true", verified.stdout):
+            raise RuntimeError(f"APK did not verify with {scheme}")
+    print(verified.stdout, end="")
+    publish_signed_apk(signed_path, final_apk)
     h = hashlib.sha256()
     with open(final_apk, "rb") as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
@@ -303,11 +338,15 @@ def sign_apk(unsigned_apk: str, final_apk: str) -> tuple[int, str]:
 
 def build_edition(lang: str, build_id: str) -> tuple[str, int, str]:
     import zipfile
+    edition = {"cn": "CN-Raw", "en": "EN", "vi": "VI", "multi": "EN-VI-ZH"}[lang]
+    final_apk = os.path.join(OUTPUT_DIR, f"PvZ-Ultimate-{GAME_VERSION}-{edition}-{build_id}.apk")
+    if os.path.exists(final_apk):
+        raise FileExistsError(final_apk)
     with zipfile.ZipFile(SRC_APK, "r") as zf:
         orig_manifest = zf.read("AndroidManifest.xml")
 
     en_items = parse_lawnstrings_ordered(os.path.join(EXTRACTED_STRINGS, "LAWNSTRINGS_EN.TXT"))
-    unsigned_apk = os.path.join(WORK_DIR, f"unsigned_{lang}.apk")
+    unsigned_apk = os.path.join(WORK_DIR, f"unsigned_{lang}_{build_id}.apk")
 
     if lang == "cn":
         print("\n=== Building CN-Raw Edition ===")
@@ -330,12 +369,11 @@ def build_edition(lang: str, build_id: str) -> tuple[str, int, str]:
         return final_apk, sz, digest
 
     if lang in ("vi", "multi"):
-        edition = "EN-VI-ZH" if lang == "multi" else "VI"
         print(f"\n=== Building {edition} Edition ===")
         vi_map = load_vi_translations()
         if lang == "multi":
             vi_map.update({
-                "NEW_OPTIONS_LANGUAGE_ENGLISH": "English",
+                "NEW_OPTIONS_LANGUAGE_ENGLISH": "Tiếng Anh",
                 "NEW_OPTIONS_LANGUAGE_CHINESE": "Tiếng Trung (Giản thể)",
                 "NEW_OPTIONS_LANGUAGE_TRADITIONAL_CHINESE": "Tiếng Trung (Phồn thể)",
                 "NEW_OPTIONS_LANGUAGE_SPANISH": "Tiếng Việt",
@@ -362,7 +400,7 @@ def build_edition(lang: str, build_id: str) -> tuple[str, int, str]:
             p0_patches.update(make_font_patches("zh-cn", "ZHCN"))
 
         p1_patches = make_vi_p1_patches(use_eses=lang == "multi")
-        dst_rsb = os.path.join(WORK_DIR, f"main_{lang}.rsb")
+        dst_rsb = os.path.join(WORK_DIR, f"main_{lang}_{build_id}.rsb")
         stats = patch_rsb(SRC_RSB, dst_rsb, p0_patches=p0_patches, p1_patches=p1_patches)
         verify_rsb(SRC_RSB, dst_rsb, stats.keys())
         print("  RSB patched:", len(stats), "RSG groups")
@@ -395,14 +433,16 @@ def main():
     args = ap.parse_args()
     OUTPUT_DIR = os.path.abspath(args.output_dir)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    summary_path = os.path.join(OUTPUT_DIR, f"checksums-{GAME_VERSION}-{args.build_id}.json")
+    if os.path.exists(summary_path):
+        raise FileExistsError(summary_path)
 
     results = {}
     for lang in args.editions:
         path, sz, digest = build_edition(lang, args.build_id)
         results[lang] = {"file": os.path.basename(path), "size": sz, "sha256": digest}
 
-    summary_path = os.path.join(OUTPUT_DIR, f"checksums-{GAME_VERSION}-{args.build_id}.json")
-    with open(summary_path, "w", encoding="utf-8") as f:
+    with open(summary_path, "x", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
     print("\n=== BUILD COMPLETE ===")
     print(json.dumps(results, indent=2))

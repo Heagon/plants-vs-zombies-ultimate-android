@@ -1725,7 +1725,7 @@ Chào hàng xóm! Có mấy món đồ mới bán nè!
 {TIME_300}{SCREAM2}THÊM 25 MÀN CHƠI KỊCH TÍNH!{DELAY_300}
 
 [CRAZY_DAVE_3314]
-{TIME_300}{SCREAM}40 MINI-GAME & GIẢI ĐỐ!{DELAY_50}
+{TIME_300}{SCREAM}40 TRÒ CHƠI NHỎ & GIẢI ĐỐ!{DELAY_50}
 
 [CRAZY_DAVE_3315]
 {TIME_200}CHẬU ĐẤT NUNG NỮA CHỨ!!!{DELAY_100}
@@ -1755,7 +1755,7 @@ Chào hàng xóm! Có mấy món đồ mới bán nè!
 {NO_CLICK}{SHAKE}Thợ Làm Vườn Tử Thần!!!{MOUTH_BIG_SMILE}
 
 [MENU_BUTTON]
-Menu
+Danh mục
 
 [ADVICE_MORE_ZOMBIES]
 Nhiều zombie đang tiến tới!
@@ -2381,7 +2381,7 @@ Màn
 THUA CUỘC
 
 [ONE_MORE_CHALLENGE_TOOLTIP]
-Hoàn thành thêm 1 Mini-Game để mở khóa
+Hoàn thành thêm 1 trò chơi nhỏ để mở khóa
 
 [ONE_MORE_SCARY_POTTER_TOOLTIP]
 Đạt thêm 1 cúp Đập Bình để mở khóa
@@ -2609,10 +2609,10 @@ Bạn nhận được một chiếc Cúp!
 Cúp
 
 [CHALLENGE_UNLOCKED]
-Bạn đã mở khóa một Mini-Game mới!
+Bạn đã mở khóa một trò chơi nhỏ mới!
 
 [ULTIMATE_UNLOCKED]
-Bạn đã mở khóa một Mini-Game gốc mới!
+Bạn đã mở khóa một trò chơi nhỏ gốc mới!
 
 [GET_MORE_TROPHIES]
 Hãy tiếp tục thu thập thêm cúp nhé!
@@ -2628,7 +2628,7 @@ Lượt ghép
 
 [MINIGAME_LOCKED_MESSAGE]
 Chơi thêm Phiêu Lưu để
-mở khóa các Mini-Game.
+mở khóa các trò chơi nhỏ.
 
 [SURVIVAL_LOCKED_MESSAGE]
 Chơi thêm Phiêu Lưu để
@@ -2963,7 +2963,7 @@ Bạn cứ nghĩ Gốc Cây Đuốc sẽ làm tắt đạn Đậu Băng đúng k
 Mấy tên zombie Zombie Thực Vật đáng ghét! Tưởng mình là ai mà dám bắn vào cây của bạn? May mà có Hạt Dẻ chặn đứng tụi nó.
 
 [TREE_OF_WISDOM_29]
-Hai Mini-Game Tiệc Nhảy Lò Xo và Lễ Hội Xe Trượt Tuyết thật sự, thật sự, thật sự khó. Muốn bớt một chữ 'thật sự' không? Dùng Bí Đè đi.
+Hai trò chơi nhỏ Tiệc Nhảy Lò Xo và Lễ Hội Xe Trượt Tuyết thật sự, thật sự, thật sự khó. Muốn bớt một chữ 'thật sự' không? Dùng Bí Đè đi.
 
 [TREE_OF_WISDOM_30]
 Đúng lúc bạn tưởng Ớt Cay hết chỗ để bá hơn nữa, Cây Thông Thái mách cho biết nó còn xóa sạch vệt băng của Zomboni nữa! BÙM!
@@ -3107,19 +3107,19 @@ Dũng cảm thì dễ; kiên trì mới tốn thêm phí.
 Cho xin thức ăn cây đi nào!
 
 [TREE_OF_WISDOM_800]
-Này, ta cao 100 feet rồi! Ăn mừng cùng ta bằng cách gõ 'daisies' để lũ zombie rải hoa cúc nhỏ khi chết nhé.
+Này, ta cao 100 ft rồi! Ăn mừng cùng ta bằng cách gõ 'daisies' để lũ zombie rải hoa cúc nhỏ khi chết nhé.
 
 [TREE_OF_WISDOM_900]
-Chà! Ta cao 500 feet rồi! Phải nhảy múa mới được! Gõ 'dance' để khiến lũ zombie lắc lư nhảy nhót đi nào!
+Chà! Ta cao 500 ft rồi! Phải nhảy múa mới được! Gõ 'dance' để khiến lũ zombie lắc lư nhảy nhót đi nào!
 
 [TREE_OF_WISDOM_1000]
-OA! Ta cao 1000 feet rồi! Ăn mừng cùng ta bằng cách gõ 'pinata' để zombie phun ra kẹo khi bị tiêu diệt nhé!
+OA! Ta cao 1000 ft rồi! Ăn mừng cùng ta bằng cách gõ 'pinata' để zombie phun ra kẹo khi bị tiêu diệt nhé!
 
 [TREE_OF_WISDOM_1100]
 Cảm ơn vì đã cho ta ăn! Ta đã truyền hết bí kíp rồi, nhưng bạn vẫn có thể nuôi ta cao thêm nữa đấy!
 
 [TREE_OF_WISDOM_HIEGHT]
-Cao {HEIGHT} Feet
+Cao {HEIGHT} ft
 
 [QUICKPLAY_LOCKED_MESSAGE]
 Hoàn thành Phiêu Lưu để mở khóa Chơi Nhanh!
@@ -3162,7 +3162,7 @@ DAVID P. WYCLIFF
 JASON KAPALKA, JOHN VECHEY, DAVE HAAS,
 DAVE ROBERTS, ED BROWN, LINDSEY KURZ,
 JEFF GATES, MYSTICSAGE, DAVE ROHRL,
-POPCAP BETA TESTERS
+NHÓM THỬ NGHIỆM POPCAP
 
 [CREDITS_REPLAY_BUTTON]
 XEM LẠI
@@ -3467,7 +3467,7 @@ Sống sót qua 20 đợt tấn công dữ dội của lũ zombie.
 Trí Tuệ Chót Vót
 
 [ACHIEVEMENT_TOWERING_WISDOM_DESCRIPTION]
-Nuôi Cây Thông Thái cao tới 100 feet.
+Nuôi Cây Thông Thái cao tới 100 ft.
 
 [ACHIEVEMENT_MUSTACHE_MODE_TITLE]
 Chế Độ Ria Méo
@@ -3572,7 +3572,7 @@ Chơi Mới?
 Bạn có chắc muốn bắt đầu trò chơi mới không?
 
 [UNLOCKED_MINIGAMES]
-Đã mở khóa Mini-Game!
+Đã mở khóa trò chơi nhỏ!
 Hãy chơi từ menu chính!
 
 [UNLOCKED_PUZZLE_MODE]
@@ -3761,7 +3761,7 @@ Tiệm Gốm Sứ
 Vượt Qua Nấm Mồ
 
 [ACHIEVEMENT_BEYOND_GRAVE_DESCRIPTION]
-Hoàn thành 20 màn mini-game từ bản gốc ở độ khó Thường.
+Hoàn thành 20 màn trò chơi nhỏ từ bản gốc ở độ khó Thường.
 
 [ACHIEVEMENT_LUCKY_SPIN_TITLE]
 Vòng Quay May Mắn
@@ -6019,10 +6019,10 @@ Vũ Khí Hạng Nặng
 Giải Đánh Bóng Chày
 
 [ADVICE_HOME_RUN]
-Home Run
+Cú đánh ghi điểm
 
 [ADVICE_HOME_RUN_1]
-Vuốt để đánh bóng! Vuốt nhanh về phía trên bên phải để tung cú Home Run.
+Vuốt để đánh bóng! Vuốt nhanh lên góc trên bên phải để đánh bóng ra ngoài sân.
 
 [BASEBALL_ZOMBIE]
 Zombie Bóng Chày
@@ -6724,7 +6724,7 @@ Tôi cũng sẽ chọn thêm vài cây để giúp bảo vệ bãi cỏ của b�
 {SHAKE}TIẾN TỚI CHIẾN THẮNG!!{MOUTH_BIG_SMILE}{SCREAM}
 
 [ADVICE_HOME_RUN_2]
-Bạn cần 30 cú Home Run để hoàn thành màn chơi.
+Bạn cần đánh bóng ra ngoài sân 30 lần để qua màn.
 
 [CANNOT_REVIVE_HERO_GOLD_INGOT]
 Bạn chưa thể hồi sinh cây anh hùng này. Hãy đánh bại thêm zombie trùm để kiếm thêm thỏi vàng!
@@ -7383,7 +7383,7 @@ Mụ phù thủy bay trên không này thổi làn khói ma thuật vào cây tr
 {FLAVOR}Mèo cưng bé bỏng của ta đâu rồi?
 
 [SILVER_SUNFLOWER_TOOLTIP]
-Thu thập toàn bộ cúp ở các chế độ mini-game, giải đố & sinh tồn để nhận Cúp Hoa Hướng Dương Vàng!
+Thu thập toàn bộ cúp ở các chế độ trò chơi nhỏ, giải đố & sinh tồn để nhận Cúp Hoa Hướng Dương Vàng!
 
 [TIEBA_FIRECRACKER_ZOMBIE]
 Zombie Pháo Hoa
@@ -8623,15 +8623,15 @@ Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
 
 [NEW_OPTIONS_HELP_DAISIES]
 Để lại hoa khi một số Zombie gục. Hoa chỉ là hiệu ứng trang trí. Bạn cũng có thể gõ daisies để bật hoặc tắt.
-Cần Cây Trí Tuệ cao ít nhất 100 feet. Hoa chỉ xuất hiện với một số Zombie và địa hình. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
+Cần Cây Trí Tuệ cao ít nhất 100 ft. Hoa chỉ xuất hiện với một số Zombie và địa hình. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
 
 [NEW_OPTIONS_HELP_DANCE]
 Cho các Zombie có hỗ trợ vừa đi vừa nhảy. Bạn cũng có thể gõ dance để bật hoặc tắt.
-Cần Cây Trí Tuệ cao ít nhất 500 feet. Hiệu ứng chỉ áp dụng cho một số loại Zombie và động tác. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
+Cần Cây Trí Tuệ cao ít nhất 500 ft. Hiệu ứng chỉ áp dụng cho một số loại Zombie và động tác. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
 
 [NEW_OPTIONS_HELP_PINATA]
 Làm kẹo tung tóe khi một số Zombie gục. Kẹo chỉ là hiệu ứng trang trí. Bạn cũng có thể gõ pinata để bật hoặc tắt.
-Cần Cây Trí Tuệ cao ít nhất 1.000 feet. Hiệu ứng chỉ áp dụng cho một số loại Zombie và địa hình. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
+Cần Cây Trí Tuệ cao ít nhất 1.000 ft. Hiệu ứng chỉ áp dụng cho một số loại Zombie và địa hình. Thiết lập này chỉ có hiệu lực trong phiên chơi hiện tại.
 
 [NEW_OPTIONS_HELP_SUKHBIR]
 Đổi tiếng rên thường nghe của một số Zombie sang bộ âm thanh khác. Bạn cũng có thể gõ sukhbir để bật hoặc tắt.
@@ -8714,7 +8714,7 @@ Màn trực tuyến
 Hợp tác
 
 [LEVEL_TITLE_ORIGINAL]
-Mini-Game tự sáng tác
+Trò chơi nhỏ tự sáng tác
 
 [LEVEL_TITLE_TIEBA]
 Màn Tieba
@@ -9389,10 +9389,10 @@ NDS 3-5
 6-49
 
 [LEVEL_NAME_ADVENTURE_OTHER_4]
-Beta 6-1
+Bản thử nghiệm 6-1
 
 [LEVEL_NAME_ADVENTURE_OTHER_5]
-Beta 6-49
+Bản thử nghiệm 6-49
 
 [LEVEL_NAME_THUNDERCLAP_6_1]
 Lôi Âm Tự 6-1
@@ -9761,10 +9761,10 @@ Màn ẩn 10-7
 Màn ẩn 10-8
 
 [LEVEL_TITLE_MINI_GAME]
-Mini-Game
+Trò chơi nhỏ
 
 [LEVEL_TITLE_MINI_GAME_HARD]
-Mini-Game Khó
+Trò chơi nhỏ Khó
 
 [LEVEL_TITLE_SURVIVAL]
 Sinh Tồn
@@ -11068,7 +11068,7 @@ Joy-Con phải
 Chọn thẻ / Lật trang
 
 [HELP_GAMEPAD_PAUSE]
-Menu
+Nút Menu
 
 [HELP_GAMEPAD_MOVE]
 Di con trỏ tự do

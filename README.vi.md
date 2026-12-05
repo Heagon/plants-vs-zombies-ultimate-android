@@ -17,8 +17,8 @@ Kho tải không chính thức **Plants vs. Zombies: Ultimate** (`植物大战�
 </p>
 
 <p>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
-  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.3"><img src="https://img.shields.io/badge/Release-B.0.3%20(EN--VI--ZH)-8957e5?style=flat-square" alt="Release B.0.3"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.4"><img src="https://img.shields.io/badge/Game%20Version-v2.4.3-2ea44f?style=flat-square" alt="v2.4.3"/></a>
+  <a href="https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.4"><img src="https://img.shields.io/badge/Release-B.0.4%20(EN--VI--ZH)-8957e5?style=flat-square" alt="Release B.0.4"/></a>
   <img src="https://img.shields.io/badge/Việt%20hóa-3,116%20chuỗi-d29922?style=flat-square" alt="3,116 Strings"/>
   <img src="https://img.shields.io/badge/Font-18%20TTF%20Tiếng%20Việt-1f6feb?style=flat-square" alt="18 TTF Fonts"/>
   <img src="https://img.shields.io/badge/Kiến%20trúc-ARM64%20%2B%20x64-6e7681?style=flat-square" alt="ARM64 + x64"/>
@@ -31,11 +31,11 @@ Kho tải không chính thức **Plants vs. Zombies: Ultimate** (`植物大战�
 <a id="downloads"></a>
 ## Tải tệp APK
 
-Bản phát hành `v2.4.3-B.0.3` bổ sung **bản 1 APK Đa Ngôn Ngữ (`EN-VI-ZH`)** — cho phép đổi trực tiếp giữa **Tiếng Việt**, **Tiếng Anh (English)**, **Tiếng Trung Giản thể (`简体中文`)** và **Tiếng Trung Phồn thể (`繁體中文`)** ngay trong mục **Cài đặt → Chung → Ngôn ngữ** (khởi động lại game để áp dụng) mà không cần tải hay cài đè từng bản APK riêng. Dùng chung package ID (`com.ultimate.pvz`), cùng `versionCode` và chứng thư ký Heagon nên cài đè từ `B.0.2` vẫn **giữ nguyên 100% save**. Xem [hướng dẫn cài đặt & bảo toàn save](docs/INSTALL.md).
+Bản phát hành `v2.4.3-B.0.4` cập nhật **bản 1 APK Đa Ngôn Ngữ (`EN-VI-ZH`)** khắc phục hoàn toàn các cụm ảnh & chuỗi tiếng Tây Ban Nha còn sót ở chế độ Tiếng Việt (`140` sprite trên Menu chính, Thẻ Thử Thách, Zombatar, UI chiến đấu + `4` ảnh NoAtlas + `29` chuỗi) — đổi trực tiếp giữa **Tiếng Việt**, **Tiếng Anh (English)**, **Tiếng Trung Giản thể (`简体中文`)** và **Phồn thể (`繁體中文`)** trong **Cài đặt → Chung → Ngôn ngữ** và cài đè từ `B.0.3`/`B.0.2` vẫn **giữ nguyên 100% save**. Xem [hướng dẫn cài đặt & bảo toàn save](docs/INSTALL.md).
 
 | Phiên bản | Tên ứng dụng | Tên tệp APK | Dung lượng | Tải về |
 | :--- | :--- | :--- | :---: | :---: |
-| **Đa Ngôn Ngữ (`EN / VI / ZH`)** · `B.0.3` ⭐ | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `373.54 MiB` | [**Tải bản Đa Ngôn Ngữ (`B.0.3`)**](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.3/PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk) |
+| **Đa Ngôn Ngữ (`EN / VI / ZH`)** · `B.0.4` ⭐ | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk` | `397.58 MiB` | [**Tải bản Đa Ngôn Ngữ (`B.0.4`)**](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.4/PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk) |
 | **Tiếng Việt (Việt hóa)** · `B.0.2` | `PvZ Tinh Hoa` | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `378.37 MiB` | [<img src="assets/btn-dl-vi-stable.svg" height="30" alt="Tải bản VI"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-VI-B.0.2.apk) |
 | **Tiếng Anh (English)** · `B.0.2` | `PvZ Ultimate` | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `358.43 MiB` | [<img src="assets/btn-dl-en-stable.svg" height="30" alt="Tải bản EN"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-EN-B.0.2.apk) |
 | **Tiếng Trung gốc (`CN-Raw`)** · `B.0.2` | `植物大战僵尸 · 精华版` | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `357.96 MiB` | [<img src="assets/btn-dl-cn-stable.svg" height="30" alt="Tải bản CN-Raw"/>](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/download/v2.4.3-B.0.2/PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk) |
@@ -44,7 +44,7 @@ Bản phát hành `v2.4.3-B.0.3` bổ sung **bản 1 APK Đa Ngôn Ngữ (`EN-VI
 
 | Tệp | Kích thước chính xác (byte) | Mã SHA-256 |
 | :--- | :---: | :--- |
-| `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.3.apk` | `391,687,805` | `a218f80731f8566d1293ea6ce53ea4083401e1282dd443eef2825a4a1c7bff20` |
+| `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk` | `416,890,493` | `9583dff5fd1982a7c4d3f559e038a57ddb5231c43e8e9b562160e675218a3d59` |
 | `PvZ-Ultimate-2.4.3-VI-B.0.2.apk` | `396,754,554` | `a9b216f47007926358a56d1c4eb9f56aaa852c66c4d8017318cb7250521d7a6e` |
 | `PvZ-Ultimate-2.4.3-EN-B.0.2.apk` | `375,844,477` | `accbf1293b794ce10c2b0d54cb7c9702e40ea548f4cdd681a999ac403f91d387` |
 | `PvZ-Ultimate-2.4.3-CN-Raw-B.0.2.apk` | `375,352,954` | `212d9ae523e4b44a0dbe40959dfdef76253407dd2ebef1ea03dd49cec9db8e36` |
@@ -55,7 +55,7 @@ Bản phát hành `v2.4.3-B.0.3` bổ sung **bản 1 APK Đa Ngôn Ngữ (`EN-VI
 
 - **Việt hóa 100% (`3.116 / 3.116` chuỗi văn bản):** Toàn bộ Sổ Tay Cây & Zombie, lời thoại Dave Điên, Phiêu Lưu, Màn Trung Quốc (Vạn Lý Trường Thành, Tây Du Ký, Long Cung...), Mini-Game, Giải Đố, Sinh Tồn, Bản Tinh Hoa, Cửa Hàng, Vườn Thiền, Anh Hùng, Thành Tựu và Cài Đặt đều được dịch tự nhiên, chuẩn thuật ngữ PvZ (`0` thiếu khóa, `0` lỗi thẻ định dạng, `0` sót chữ Hán).
 - **Trọn bộ 18 Font TrueType Tiếng Việt sắc nét:** Thay thế toàn bộ 18 font giao diện/HUD/Sổ Tay/Credits bằng `PvZ2_VH_Bold.ttf` và `NotoSans-Medium.ttf` đầy đủ 100% dấu tiếng Việt.
-- **Việt hóa ảnh giao diện (`8` texture NoAtlas):** Logo *"Bản Tinh Hoa"* trên màn hình chờ, toàn bộ thư Zombie (`ZOMBIENOTE1..4`, `ZOMBIEFINALNOTE`, `ZOMBIENOTEHELP`, `CREDITS_ZOMBIENOTE`).
+- **Việt hóa trọn bộ ảnh giao diện (`140` sprite atlas + `12` texture NoAtlas):** Logo *"Bản Tinh Hoa"*, nút Menu chính (`TẠO ZOMBIE`, `XẾP HẠNG`, `MÀN TRUNG QUỐC`, `CHẾ ĐỘ KHÁC`, `MÀN TỰ SÁNG TÁC`), Thẻ Thử Thách, Zombatar, biểu ngữ chiến đấu, Thành Tích (`RẦM!`), màn hình thua (`ZOMBIESWON.PTX`) và toàn bộ thư Zombie — sạch hoàn toàn tiếng Tây Ban Nha.
 - **Kiểm thử trên điện thoại thật (`TECNO LG8n`, `arm64-v8a`):** Đã kiểm tra mượt mà màn hình chờ, Menu chính, Cài đặt, Trợ giúp, Phiêu Lưu, Màn Trung Quốc, Chế độ khác, Bản Tinh Hoa, vào trận trực tiếp và cài đè chuyển đổi `EN` → `VI` → `CN-Raw` giữ nguyên save.
 
 ---

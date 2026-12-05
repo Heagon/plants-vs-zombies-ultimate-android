@@ -4,6 +4,22 @@ All notable releases of **Plants vs. Zombies: Ultimate Android APK (EN / VI / CN
 
 ---
 
+## [`v2.4.3-B.0.4`](https://github.com/Heagon/plants-vs-zombies-ultimate-android/releases/tag/v2.4.3-B.0.4) — Full Vietnamese Artwork & String Cleanup (`All-in-One EN / VI / ZH`)
+
+### Fixed (`VI`)
+- **Replaced Remaining 4 Spanish Image Packets (`tools/build_vi_atlases.py`, `translations/vi-vn/images/600`):**
+  - Replaced all **140 atlas sprites** (`DelayLoad_MainMenu_600_ESES`, `DelayLoad_ChallengeScreen_600_ESES`, `DelayLoad_Zombatar_600_ESES`, `LoadingImages_600_ESES`) and **4 standalone NoAtlas PTX textures** (`IMAGE_SELECTORSCREEN_ACHIEVEMENTS_BG.PTX`, `INTRO_GOLD_INGOTS.PTX`, `INTRO_GOLD_INGOTS_2.PTX`, `ZOMBIESWON.PTX`) in the `ESES` locale slot while keeping `ENUS`, `ZHCN`, and `ZHTW` byte-identical.
+- **Fixed Remaining 29 Mixed / English Strings (`translations/vi_b04_fixes.json`, `tools/audit_vi_apk.py`):**
+  - Eliminated residual English/Spanish carryovers across menu titles, baseball prompts, and minigame labels; audited all `3,116` Vietnamese keys (`0` unresolved strings, `0` CJK leaks).
+- **Build Reliability (`tools/build_ultimate.py`):** Published signed APKs with `open(..., "xb")` + `shutil.copyfileobj` to inherit Windows output permissions cleanly.
+- **Hardware QA Verified (`TECNO LG8n`, Android 12):** Verified Splash, Title, Main Menu (`TẠO ZOMBIE`, `XẾP HẠNG`, `MÀN TRUNG QUỐC`, `CHẾ ĐỘ KHÁC`, `MÀN TỰ SÁNG TÁC`), Options (`Ngôn Ngữ: Tiếng Việt`), Zombatar, Achievements (`RẦM!`), Stage grid, and Stage 1-1 live gameplay & pause menu with zero Spanish text or textures remaining. ([Release Notes](RELEASE_NOTES-2.4.3-B.0.4.md))
+
+### Release Artifacts (`SHA-256`)
+
+- `PvZ-Ultimate-2.4.3-EN-VI-ZH-B.0.4.apk` (`416,890,493` B) — `9583dff5fd1982a7c4d3f559e038a57ddb5231c43e8e9b562160e675218a3d59`
+
+---
+
 ## `v2.4.3-B.0.3` — All-in-One Multi-Language APK (`EN` / `VI` / `ZH-CN` / `ZH-TW`)
 
 ### Added
